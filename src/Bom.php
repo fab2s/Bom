@@ -71,49 +71,26 @@ class Bom
         self::BOM_UTF32_LE => self::ENC_UTF32_LE,
     ];
 
-    /**
-     * @param string $string
-     *
-     * @return string|null
-     */
-    public static function extract(string $string): ? string
+    public static function extract(string $string): ?string
     {
         return preg_match('`^(' . static::BOM_REGEX . ')`', $string, $match) ? $match[1] : null;
     }
 
-    /**
-     * @param string $string
-     *
-     * @return string
-     */
     public static function drop(string $string): string
     {
         return preg_replace('`^(' . static::BOM_REGEX . ')`', '', $string);
     }
 
-    /**
-     * @param string $bom
-     *
-     * @return string|null
-     */
-    public static function getBomEncoding(string $bom): ? string
+    public static function getBomEncoding(string $bom): ?string
     {
         return static::$smob[$bom] ?? null;
     }
 
-    /**
-     * @param string $encoding
-     *
-     * @return null|string
-     */
-    public static function getEncodingBom(string $encoding): ? string
+    public static function getEncodingBom(string $encoding): ?string
     {
         return static::$boms[$encoding] ?? null;
     }
 
-    /**
-     * @return array
-     */
     public static function getBoms(): array
     {
         return static::$boms;
