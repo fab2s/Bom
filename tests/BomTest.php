@@ -21,13 +21,13 @@ use PHPUnit\Framework\TestCase;
 class BomTest extends TestCase
 {
     #[DataProvider('extractData')]
-    public function testExtract(string $input, ?string $bom, string $encoding)
+    public function test_extract(string $input, ?string $bom, string $encoding)
     {
         $this->assertSame(Bom::extract($input), $bom, $encoding);
     }
 
     #[DataProvider('dropData')]
-    public function testDrop(string $input, ?string $bom, string $encoding)
+    public function test_drop(string $input, ?string $bom, string $encoding)
     {
         $this->assertSame(Bom::drop($input), $bom, $encoding);
     }
