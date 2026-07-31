@@ -113,4 +113,33 @@ class BomTest extends TestCase
 
         return $result;
     }
+
+    public function test_get_boms()
+    {
+        $this->assertSame([
+            Bom::ENC_UTF8     => Bom::BOM_UTF8,
+            Bom::ENC_UTF16_BE => Bom::BOM_UTF16_BE,
+            Bom::ENC_UTF16_LE => Bom::BOM_UTF16_LE,
+            Bom::ENC_UTF32_BE => Bom::BOM_UTF32_BE,
+            Bom::ENC_UTF32_LE => Bom::BOM_UTF32_LE,
+        ], Bom::getBoms());
+    }
+
+    public function test_get_bom_encoding()
+    {
+        foreach (Bom::getBoms() as $encoding => $bom) {
+            $this->assertSame($encoding, Bom::getBomEncoding($bom));
+        }
+
+        $this->assertNull(Bom::getBomEncoding('not a bom'));
+    }
+
+    public function test_get_encoding_bom()
+    {
+        foreach (Bom::getBoms() as $encoding => $bom) {
+            $this->assertSame($bom, Bom::getEncodingBom($encoding));
+        }
+
+        $this->assertNull(Bom::getEncodingBom('NOT-AN-ENCODING'));
+    }
 }
