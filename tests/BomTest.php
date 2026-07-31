@@ -10,52 +10,39 @@
 namespace fab2s\Bom\Tests;
 
 use fab2s\Bom\Bom;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
 
 /**
  * Class BomTest
  */
-class BomTest extends \PHPUnit\Framework\TestCase
+#[CoversClass(Bom::class)]
+class BomTest extends TestCase
 {
-    /**
-     * @dataProvider extractData
-     *
-     * @param string      $input
-     * @param string|null $bom
-     * @param string      $encoding
-     */
+    #[DataProvider('extractData')]
     public function testExtract(string $input, ?string $bom, string $encoding)
     {
         $this->assertSame(Bom::extract($input), $bom, $encoding);
     }
 
-    /**
-     * @dataProvider dropData
-     *
-     * @param string      $input
-     * @param string|null $bom
-     * @param string      $encoding
-     */
+    #[DataProvider('dropData')]
     public function testDrop(string $input, ?string $bom, string $encoding)
     {
         $this->assertSame(Bom::drop($input), $bom, $encoding);
     }
 
-    /**
-     * @return array
-     */
-    public function extractData(): array
+    public static function extractData(): array
     {
         $string = "I am an irrelevant string\n which content does not matter";
         $result = [];
 
         foreach (Bom::getBoms() as $encoding => $bom) {
-            $result = [
-                // no BOM case
-                [
-                    $string,
-                    null,
-                    $encoding,
-                ],
+            // no BOM case
+            $result[] = [
+                $string,
+                null,
+                $encoding,
             ];
 
             $result[] = [
@@ -86,22 +73,17 @@ class BomTest extends \PHPUnit\Framework\TestCase
         return $result;
     }
 
-    /**
-     * @return array
-     */
-    public function dropData(): array
+    public static function dropData(): array
     {
         $string = "I am yet another irrelevant string\n which content does not matter";
         $result = [];
 
         foreach (Bom::getBoms() as $encoding => $bom) {
-            $result = [
-                // no BOM case
-                [
-                    $string,
-                    $string,
-                    $encoding,
-                ],
+            // no BOM case
+            $result[] = [
+                $string,
+                $string,
+                $encoding,
             ];
 
             $result[] = [
